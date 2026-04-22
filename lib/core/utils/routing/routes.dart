@@ -8,7 +8,7 @@ class Routes {
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case AppRoutes.splash:
-        return MaterialPageRoute(builder: (context) => const SplashView());
+        return MaterialPageRoute(builder: (_) => const SplashView());
       case AppRoutes.signUp:
         return MaterialPageRoute(builder: (context) => const SignUpView());
       default:
