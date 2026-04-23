@@ -1,4 +1,5 @@
 import 'package:e_commerce_app/core/utils/app_spacing.dart';
+import 'package:e_commerce_app/core/utils/theming/app_text_style.dart';
 import 'package:flutter/material.dart';
 
 class SignUpView extends StatelessWidget {
@@ -15,7 +16,7 @@ class SignUpView extends StatelessWidget {
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
-          children: [const Center(child: Text('Sign Up View'))],
+          children: [ Text('Sign up ',style: AppTextStyle.headline,)],
         ),
       ),
     );
