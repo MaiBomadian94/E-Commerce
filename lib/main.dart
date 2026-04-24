@@ -1,8 +1,9 @@
-import 'package:e_commerce_app/core/utils/routing/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'core/utils/routing/app_routes.dart';
 import 'core/utils/routing/routes.dart';
+import 'core/utils/theming/app_colors.dart';
 
 void main() {
   runApp(const MyApp());
@@ -17,6 +18,9 @@ class MyApp extends StatelessWidget {
       designSize: Size(375, 812),
       minTextAdapt: true,
       builder: (_, child) => MaterialApp(
+        theme: ThemeData(
+          scaffoldBackgroundColor: AppColors.background,
+        ),
         debugShowCheckedModeBanner: false,
         onGenerateRoute: Routes.onGenerateRoute,
         initialRoute: AppRoutes.signUp,
