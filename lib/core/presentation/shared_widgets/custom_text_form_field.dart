@@ -10,7 +10,7 @@ class CustomTextFormField extends StatelessWidget {
     this.controller,
     this.validator,
     required this.hintText,
-    this.obscureText = false,
+    this.obscureText = false, this.keyboardType,
   });
 
   final TextEditingController? controller;
@@ -18,6 +18,7 @@ class CustomTextFormField extends StatelessWidget {
 
   final String hintText;
   final String? Function(String?)? validator;
+  final TextInputType? keyboardType;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +37,7 @@ class CustomTextFormField extends StatelessWidget {
               children: [
                 Text(hintText, style: AppTextStyle.hintStyle),
                 TextFormField(
+                  keyboardType: keyboardType,
                   cursorColor: AppColors.black,
                   cursorWidth: 1.0,
                   cursorHeight: 12,
@@ -43,6 +45,7 @@ class CustomTextFormField extends StatelessWidget {
                   controller: controller,
                   style: AppTextStyle.formTextStyle,
                   decoration: InputDecoration(
+
                     isDense: true,
                     contentPadding: EdgeInsets.zero,
                     border: InputBorder.none,

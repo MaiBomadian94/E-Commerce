@@ -23,7 +23,7 @@ class MyApp extends StatelessWidget {
         ),
         debugShowCheckedModeBanner: false,
         onGenerateRoute: Routes.onGenerateRoute,
-        initialRoute: AppRoutes.signUp,
+        initialRoute: AppRoutes.authView,
       ),
     );
   }

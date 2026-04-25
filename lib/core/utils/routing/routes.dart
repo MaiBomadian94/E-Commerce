@@ -1,6 +1,5 @@
-import 'package:e_commerce_app/features/sign_up/presentation/view/sign_up_view.dart';
 import 'package:flutter/material.dart';
-
+import '../../../features/auth_view/presentation/view/auth_view.dart';
 import '../../../features/splash/presentation/view/splash_view.dart';
 import 'app_routes.dart';
 
@@ -9,8 +8,8 @@ class Routes {
     switch (settings.name) {
       case AppRoutes.splash:
         return MaterialPageRoute(builder: (_) => const SplashView());
-      case AppRoutes.signUp:
-        return MaterialPageRoute(builder: (context) => const SignUpView());
+      case AppRoutes.authView:
+        return MaterialPageRoute(builder: (context) => const AuthView());
       default:
         return MaterialPageRoute(
           builder: (context) => Scaffold(
