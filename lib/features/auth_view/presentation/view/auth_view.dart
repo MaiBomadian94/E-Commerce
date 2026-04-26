@@ -1,3 +1,4 @@
+import 'package:e_commerce_app/core/utils/app_regex.dart';
 import 'package:e_commerce_app/core/utils/app_spacing.dart';
 import 'package:e_commerce_app/core/utils/theming/app_text_style.dart';
 import 'package:e_commerce_app/core/presentation/shared_widgets/custom_text_form_field.dart';
@@ -43,6 +44,16 @@ class _AuthViewState extends State<AuthView> {
                   hintText: 'Email',
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Email is required';
+                    } else if (!AppRegex.isEmailValid(value)) {
+                      return 'Invalid email';
+                    }
+                    {
+                      return null;
+                    }
+                  },
                 ),
                 SizedBox(height: AppSpacing.sm),
                 CustomTextFormField(
@@ -50,6 +61,14 @@ class _AuthViewState extends State<AuthView> {
                   obscureText: true,
                   controller: _passwordController,
                   keyboardType: TextInputType.visiblePassword,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Password is required';
+                    } else if (!AppRegex.isPasswordValid(value)) {
+                      return 'Invalid password';
+                    }
+                    return null;
+                  },
                 ),
                 SizedBox(height: AppSpacing.md),
                 InkWell(
@@ -71,7 +90,11 @@ class _AuthViewState extends State<AuthView> {
                   buttonTitle: _authEnumType == AuthTypeEnum.register
                       ? 'SIGN UP'
                       : 'LOGIN',
-                  onPressed: () {},
+                  onPressed: () {
+                    if (_formKey.currentState!.validate()) {
+                      print('Loggedin');
+                    }
+                  },
                 ),
                 SizedBox(height: AppSpacing.md),
 

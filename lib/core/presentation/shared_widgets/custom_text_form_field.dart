@@ -37,6 +37,7 @@ class CustomTextFormField extends StatelessWidget {
               children: [
                 Text(hintText, style: AppTextStyle.hintStyle),
                 TextFormField(
+                  validator: validator,
                   keyboardType: keyboardType,
                   cursorColor: AppColors.black,
                   cursorWidth: 1.0,
